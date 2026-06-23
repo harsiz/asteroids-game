@@ -8,3 +8,11 @@ wheels/
 
 # Virtual environments
 .venv
+.env
+
+secret/
+secrets/
+*.secret
+
+# Extras
+game_state.jsonl
