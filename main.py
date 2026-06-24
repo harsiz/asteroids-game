@@ -27,6 +27,10 @@ def main():
                 return
         screen.fill("black")
         myP.draw(screen)
+        myP.update(dt)
+
+
+
         pygame.display.flip()
         dt = clock.tick(constants.FRAME_RATE) / 1000
         print(dt)
