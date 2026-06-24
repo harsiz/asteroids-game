@@ -1,4 +1,6 @@
+from turtle import circle
 import pygame
+
 
 # Base class for game objects
 class CircleShape(pygame.sprite.Sprite):
@@ -22,3 +24,7 @@ class CircleShape(pygame.sprite.Sprite):
     def update(self, dt: float) -> None:
         # must override
         pass
+    
+    def collides_with(self, other) -> bool:
+        brad = self.radius + other.radius
+        return self.position.distance_to(other.position) <= brad
