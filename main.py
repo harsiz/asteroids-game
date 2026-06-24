@@ -1,6 +1,7 @@
 import pygame
 import constants
 from logger import log_state
+from player import Player
 
 
 def main():
@@ -8,17 +9,24 @@ def main():
     screen = pygame.display.set_mode(
         (constants.SCREEN_WIDTH, constants.SCREEN_HEIGHT)
     )
-
+    myP = Player(
+        x=(constants.SCREEN_WIDTH / 2),
+        y=(constants.SCREEN_HEIGHT / 2),
+        radius=constants.PLAYER_RADIUS
+    )
     clock = pygame.time.Clock()
 
     dt = 0.0
     while True:
         log_state()
 
+        
+
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
         screen.fill("black")
+        myP.draw(screen)
         pygame.display.flip()
         dt = clock.tick(constants.FRAME_RATE) / 1000
         print(dt)
