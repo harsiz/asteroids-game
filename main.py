@@ -44,6 +44,16 @@ def main() -> None:
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
+        
+        for aster in asteroids:
+            for sh in shots:
+                if aster.collides_with(sh):
+                    log_event("asteroid_shot")
+                    sh.kill()
+                    aster.split()
+
+
+            
 
         screen.fill("black")
 
